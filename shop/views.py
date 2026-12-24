@@ -120,5 +120,5 @@ def icecream_deletion(request,id = id):
     
     icecream = get_object_or_404(Icecream,id = id)
     icecream.delete()
-    return JsonResponse({'message': 'icecream deleted successfully'})                
+    return JsonResponse({'message': 'Icecream deleted successfully'})                
 
