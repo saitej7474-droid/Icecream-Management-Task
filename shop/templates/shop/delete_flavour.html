@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Flavour</title>
+</head>
+<body>
+
+    <h2>Delete Flavour</h2>
+
+    <input type="number" id="id" placeholder="Enter flavour ID">
+
+    <button onclick="deleteFlavour()">Delete</button>
+
+    <p id="message"></p>
+
+    <script>
+
+        async function deleteFlavour() {
+
+            const id = document.getElementById("id").value;
+            const message = document.getElementById("message");
+
+            if (!id) {
+                message.innerText = "Please enter flavour ID";
+                return;
+            }
+
+            if (!confirm("Are you sure you want to delete this flavour?")) {
+                return;
+            }
+
+            try {
+
+                const response = await fetch('/api/flavoursdelete/' + id + '/', {
+
+                    method: 'DELETE',
+
+                    headers: {
+                        'Authorization': 'Basic ' + btoa('Saitej:747474')
+                    }
+
+                });
+
+                const data = await response.json();
+
+                message.innerText = data.message || data.error;
+
+            }
+
+            catch (error) {
+
+                message.innerText = "Something went wrong";
+                console.error(error);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

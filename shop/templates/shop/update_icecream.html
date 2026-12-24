@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Ice Cream</title>
+</head>
+<body>
+
+    <h2>Update Ice Cream</h2>
+
+    <form id="updateForm">
+
+        <label>Ice Cream ID:</label>
+        <input type="number" id="id" required><br><br>
+
+        <label>Name:</label>
+        <input type="text" id="name"><br><br>
+
+        <label>Flavour ID:</label>
+        <input type="number" id="flavour"><br><br>
+
+        <label>Type ID:</label>
+        <input type="number" id="type"><br><br>
+
+        <label>Weight:</label>
+        <input type="number" id="weight" step="0.01"><br><br>
+
+        <label>Price:</label>
+        <input type="number" id="price" step="0.01"><br><br>
+
+        <label>Manufacture Date:</label>
+        <input type="date" id="manufacture_date"><br><br>
+
+        <label>Expiry Date:</label>
+        <input type="date" id="expiry_date"><br><br>
+
+        <button type="submit">Update Ice Cream</button>
+
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+        document.getElementById("updateForm").addEventListener("submit", async function(e) {
+
+            e.preventDefault();
+
+            const id = document.getElementById("id").value;
+
+            const data = {};
+
+            const fields = [
+                "name",
+                "flavour",
+                "type",
+                "weight",
+                "price",
+                "manufacture_date",
+                "expiry_date"
+            ];
+
+            fields.forEach(field => {
+                const value = document.getElementById(field).value;
+
+                if (value !== "") {
+                    data[field] = value;
+                }
+            });
+
+            if (data.flavour) data.flavour = Number(data.flavour);
+            if (data.type) data.type = Number(data.type);
+            if (data.weight) data.weight = Number(data.weight);
+            if (data.price) data.price = Number(data.price);
+
+            try {
+                const response = await fetch(`/update/${id}/`, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                document.getElementById("result").innerText =
+                    result.message || result.error;
+
+            } catch (error) {
+                document.getElementById("result").innerText =
+                    "Something went wrong";
+            }
+
+        });
+    </script>
+
+</body>
+</html>
+

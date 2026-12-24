@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Flavour</title>
+</head>
+<body>
+
+    <h2>Ice Cream Flavour Management</h2>
+
+    <label>Enter Flavour:</label>
+
+    <input type="text" id="flavour_name"
+           placeholder="Enter flavour name">
+
+    <button onclick="addFlavour()">
+        Add Flavour
+    </button>
+
+    <p id="message"></p>
+
+<script>
+    function addFlavour() {
+
+        // Get the flavour name from the input field
+        let name = document.getElementById('flavour_name').value;
+
+        // Send data to Django
+        fetch('/api/flavourspost/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Basic ' + btoa('Saitej:747474')
+            },
+            body: JSON.stringify({
+                name: name
+            })
+        })
+
+        .then(response => response.json())
+
+        .then(data => {
+            document.getElementById('message').innerText = data.message || data.error;
+        })
+
+        .catch(error => {
+            console.log(error);
+        });
+    }
+</script>
+
+
+</body>
+</html>
