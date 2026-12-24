@@ -1,2 +1,3 @@
 ./manage.py
-
+./icecream.py
+./db.sqlite3
