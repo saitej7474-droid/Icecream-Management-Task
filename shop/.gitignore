@@ -1,3 +1,6 @@
-manage.py
-icecream.py
+
 db.sqlite3
+env/
+.env/
+__pycache__/
+
